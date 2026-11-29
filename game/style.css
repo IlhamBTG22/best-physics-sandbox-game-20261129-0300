@@ -1,0 +1,197 @@
+/* Gizmo Forge page layout: full-window canvas, a top control bar, a left build
+   toolbar, a challenge banner and a bottom hint bar. The canvas itself is drawn
+   by src/render.js; everything here is the DOM furniture around it. */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #20303c;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #eef4f8;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  background: rgba(18, 28, 38, 0.92);
+  border-bottom: 2px solid #35506b;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #ffd23f;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+
+.bar-btn {
+  background: #2b4258;
+  color: #eef4f8;
+  border: 1px solid #4a6a8a;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bar-btn:hover {
+  background: #35506b;
+}
+
+.bar-label {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.bar-label select {
+  background: #2b4258;
+  color: #eef4f8;
+  border: 1px solid #4a6a8a;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+
+.stats {
+  margin-left: auto;
+  font-size: 12px;
+  color: #a9c3d9;
+  white-space: nowrap;
+}
+
+.banner {
+  position: fixed;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 80vw;
+  padding: 7px 16px;
+  background: rgba(18, 28, 38, 0.9);
+  border: 1px solid #ffd23f;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  z-index: 9;
+}
+
+.banner.done {
+  border-color: #2ecc71;
+  color: #b9f5d3;
+}
+
+.banner.hidden {
+  display: none;
+}
+
+.toolbar {
+  position: fixed;
+  left: 8px;
+  top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 10;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 148px;
+  padding: 6px 8px;
+  background: rgba(24, 38, 52, 0.92);
+  color: #d7e6f2;
+  border: 1px solid #41586e;
+  border-radius: 8px;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tool-btn svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  color: #ffd23f;
+}
+
+.tool-btn span {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.tool-btn kbd {
+  font-family: inherit;
+  font-size: 10px;
+  background: #16222e;
+  border: 1px solid #41586e;
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: #a9c3d9;
+}
+
+.tool-btn:hover {
+  background: #2b4258;
+}
+
+.tool-btn.active {
+  background: #b8860b;
+  border-color: #ffd23f;
+  color: #fff7dd;
+}
+
+.tool-btn.active svg {
+  color: #fff7dd;
+}
+
+.hintbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6px 12px;
+  background: rgba(18, 28, 38, 0.9);
+  border-top: 1px solid #35506b;
+  font-size: 12.5px;
+  color: #c9dcea;
+  text-align: center;
+  z-index: 10;
+}
